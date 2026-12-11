@@ -1,4 +1,4 @@
-# -Skills
+# Me-Skills
 
 我日常使用的 **Agent Skills 组合包**：39 个技能，可直接被 OpenCode、Claude Code、Codex、Cursor 等支持 `SKILL.md` 的 Agent 加载。
 
@@ -32,7 +32,7 @@
 ## 二、仓库结构
 
 ```text
--Skills/
+Me-Skills/
 ├── README.md                     # 本文件
 ├── THIRD_PARTY_NOTICES.md        # 上游仓库、版本、许可与改动说明
 ├── install.ps1                   # Windows 安装脚本
@@ -134,7 +134,7 @@
 Windows（PowerShell）：
 
 ```powershell
-git clone https://github.com/XQS154921/-Skills.git skills-repo
+git clone https://github.com/XQS154921/Me-Skills.git skills-repo
 cd skills-repo
 pwsh -File .\install.ps1
 ```
@@ -142,7 +142,7 @@ pwsh -File .\install.ps1
 macOS / Linux：
 
 ```bash
-git clone https://github.com/XQS154921/-Skills.git skills-repo
+git clone https://github.com/XQS154921/Me-Skills.git skills-repo
 cd skills-repo
 ./install.sh
 ```

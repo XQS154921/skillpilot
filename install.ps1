@@ -9,7 +9,7 @@
     powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target "$env:USERPROFILE\.claude\skills"
 
 .NOTES
-    Repository: https://github.com/XQS154921/-Skills
+    Repository: https://github.com/XQS154921/Me-Skills
     This file is ASCII-only on purpose, so Windows PowerShell 5.1 can parse it.
 #>
 [CmdletBinding()]
