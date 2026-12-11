@@ -1,4 +1,4 @@
-# Me-Skills
+# SkillPilot
 
 我日常使用的 **Agent Skills 组合包**：24 个技能（23 个上游精选 + 1 个自建），全部可被 Agent 按 `description` **自动发现和触发**，无需记忆或手动点名。支持 OpenCode、Claude Code、Codex、Cursor 等任何兼容 `SKILL.md` 的 Agent；其中 `windows-control` 仅适用于 Windows。
 
@@ -37,7 +37,7 @@
 ## 二、仓库结构
 
 ```text
-Me-Skills/
+skillpilot/
 ├── README.md                     # 本文件
 ├── LICENSE                       # 本仓库原创部分的 MIT 许可（不覆盖 skills/ 第三方技能）
 ├── THIRD_PARTY_NOTICES.md        # 上游仓库、版本、许可、改动与非官方声明
@@ -143,7 +143,7 @@ Me-Skills/
 Windows（PowerShell）：
 
 ```powershell
-git clone https://github.com/XQS154921/Me-Skills.git skills-repo
+git clone https://github.com/XQS154921/skillpilot.git skills-repo
 cd skills-repo
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
@@ -151,7 +151,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 macOS / Linux：
 
 ```bash
-git clone https://github.com/XQS154921/Me-Skills.git skills-repo
+git clone https://github.com/XQS154921/skillpilot.git skills-repo
 cd skills-repo
 ./install.sh
 ```
