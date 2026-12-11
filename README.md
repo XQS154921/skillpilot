@@ -1,11 +1,11 @@
 # Me-Skills
 
-我日常使用的 **Agent Skills 组合包**：23 个技能，全部可被 Agent 按 `description` **自动发现和触发**，无需记忆或手动点名。支持 OpenCode、Claude Code、Codex、Cursor 等任何兼容 `SKILL.md` 的 Agent。
+我日常使用的 **Agent Skills 组合包**：24 个技能（23 个上游精选 + 1 个自建），全部可被 Agent 按 `description` **自动发现和触发**，无需记忆或手动点名。支持 OpenCode、Claude Code、Codex、Cursor 等任何兼容 `SKILL.md` 的 Agent；其中 `windows-control` 仅适用于 Windows。
 
 这个仓库不是“Star 排行榜合集”，而是按 **工程基本功 + 代码节制 + 文档处理 + 前端设计** 四个维度挑选、并确认可以共存的一套组合。所有技能均来自公开上游仓库，保留了原始许可与出处（见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
 
 - 整理日期：2026-12-11
-- 技能数量：23 个（扁平放在 `skills/` 下，一个目录一个技能）
+- 技能数量：24 个（扁平放在 `skills/` 下，一个目录一个技能）
 - 目标 Agent：OpenCode（主力）、Claude Code、Codex 等
 - 仓库体积：约 7.5 MB（主要是 `ui-ux-pro-max` 的设计数据）
 - 收录原则：**只保留可自动触发的技能**。上游中需要手动调用（`disable-model-invocation: true`）的技能已全部剔除，避免装了却想不起来用。
@@ -20,6 +20,7 @@
 | 代码节制 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 阻止 Agent 过度设计、堆样板代码，只写任务真正需要的东西 |
 | 文档处理 | [anthropics/skills](https://github.com/anthropics/skills) | 真正读写 Word / PDF / PPT / Excel，而不是“假装生成” |
 | 前端设计 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 设计系统、配色、字体、UX 规则和 23 种技术栈建议，减少“AI 味”界面 |
+| 桌面控制 | 本仓库自建（依赖 [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP)） | 把 Windows GUI 操作从“截屏猜坐标”改成 PowerShell → 浏览器 DOM → UI Automation 的分层链路 |
 
 设计原则：
 
@@ -28,6 +29,7 @@
 3. **垂直技能只选一个**。前端设计选了 `ui-ux-pro-max`，就没有再装 `taste-skill`、`impeccable` 等同类技能。
 4. **官方技能按需裁剪**。`anthropics/skills` 只取了 4 个文档技能 + 1 个造技能的工具，没有整仓照搬。
 5. **保持扁平结构**。所有技能都在 `skills/<skill-id>/SKILL.md`，复制到技能目录即可使用，方便排查 ID 冲突。
+6. **桌面控制分层**。能用命令就不开 GUI，能用 DOM 就不截屏，能用 UI Automation 就不点坐标；视觉只做最后兜底。
 
 ---
 
@@ -44,11 +46,14 @@ Me-Skills/
 │   ├── ponytail-MIT.txt
 │   ├── ui-ux-pro-max-MIT.txt
 │   └── anthropic-skills-Apache-2.0.txt
-└── skills/                       # 23 个技能，一个目录一个
+├── mcp/
+│   └── windows-mcp.example.jsonc # Windows-MCP 的 OpenCode 配置示例
+└── skills/                       # 24 个技能，一个目录一个
     ├── tdd/SKILL.md
     ├── ponytail/SKILL.md
     ├── docx/SKILL.md
     ├── ui-ux-pro-max/SKILL.md
+    ├── windows-control/SKILL.md
     └── ...
 ```
 
@@ -56,7 +61,7 @@ Me-Skills/
 
 ---
 
-## 三、技能清单（23 个）
+## 三、技能清单（24 个）
 
 ### 1. 工程基本功：mattpocock/skills（11 个）
 
@@ -112,6 +117,18 @@ Me-Skills/
 | `ui-ux-pro-max` | Web/移动/桌面的 UI/UX 设计智能：80 种可检索风格、194 套产品配色与推理画像、74 组字体搭配、141 条 UX 规范、105 个图标、20 个 GSAP 预设、25 种图表、23 种技术栈；附带本地检索脚本，可生成 design system |
 
 > 上游仓库还有 `banner-design`、`brand`、`design`、`design-system`、`slides`、`ui-styling` 六个附属技能，本仓库只保留主技能。主技能自带脚本和数据，可独立工作；需要更多能力时再按需从上游补充。
+
+### 5. 桌面控制：windows-control（1 个，本仓库自建）
+
+| 技能 ID | 作用 |
+| --- | --- |
+| `windows-control` | Windows 桌面操作纪律：强制按 PowerShell/API → 浏览器 DOM → UI Automation → 视觉坐标的顺序执行；规定先看 `ControlStatus`/`DisplayInventory`、按控件 `label` 操作、用 `WaitFor` 验证、支持中文输入兜底、处理 DPI/UAC/锁屏/抢控制权等场景，并在结束时 `release` 控制权 |
+
+依赖 [Windows-MCP](https://github.com/CursorTouch/Windows-MCP) 提供实际能力（21 个工具）。这个技能本身只是“提示词 + 诊断脚本”，**不装 MCP 也能存在，但无法操作桌面**。安装方法见下一节“方式 D”。
+
+技能自带 `scripts/win-context.ps1`：当 MCP 不可用或控件树为空时，打印前台窗口信息和浅层 UI Automation 树，用于定位问题。
+
+> 与其它 23 个技能不同，这个技能仅适用于 Windows 10/11。
 
 ---
 
@@ -170,6 +187,55 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target "$env:USERPROFILE
 Copy-Item .\skills\ponytail* "$env:USERPROFILE\.config\opencode\skills\" -Recurse
 ```
 
+### 方式 D：安装 Windows-MCP（仅桌面控制技能需要）
+
+`windows-control` 依赖 [Windows-MCP](https://github.com/CursorTouch/Windows-MCP)。要求 **Windows 10/11 + Python 3.14+ + uv**。
+
+```powershell
+python -m pip install --user uv
+& "$env:APPDATA\Python\Python314\Scripts\uvx.exe" --version
+```
+
+然后二选一：
+
+**D1. 手写配置（推荐，不依赖 PATH）**
+
+把 `mcp/windows-mcp.example.jsonc` 复制到 `~/.config/opencode/opencode.jsonc`，把 `<you>` 换成你的 Windows 用户名（或 `where uvx` 得到的真实路径）。核心内容：
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "windows": {
+        "type": "local",
+        "command": [
+          "C:/Users/<you>/AppData/Roaming/Python/Python314/Scripts/uvx.exe",
+          "windows-mcp",
+          "serve"
+        ],
+        "timeout": { "startup": 60000, "execution": 120000 }
+      }
+    }
+  }
+}
+```
+
+**D2. CLI 注册（需要 `opencode` 在 PATH）**
+
+```powershell
+opencode mcp add windows --global -- uvx windows-mcp serve
+opencode mcp list
+```
+
+验证：在 OpenCode 里让它调用 `ControlStatus` 和 `DisplayInventory`，能返回控制状态和显示器信息即成功。
+
+注意：
+
+- 首次启动会下载依赖，可能超时一次，重连即可。
+- 不建议用管理员权限运行 OpenCode；UAC 安全桌面无法自动化。
+- 桌面控制等于把键鼠交给模型，建议先在测试窗口/测试账号上验证。
+
 ---
 
 ## 五、使用
@@ -182,6 +248,7 @@ Copy-Item .\skills\ponytail* "$env:USERPROFILE\.config\opencode\skills\" -Recurs
   - 做页面：直接说需求，`@ui-ux-pro-max` 会先给设计方向，`@ponytail` 控制代码量
   - 处理文档：提到 `.docx` / `.pdf` / `.pptx` / `.xlsx` 即自动触发对应技能
   - 代码太臃肿：说“审计一下这个仓库”会触发 `@ponytail-audit`
+  - 操作桌面：直接描述目标（“打开记事本输入…”），`windows-control` 会自动接管，按 PowerShell → DOM → UI Automation 的顺序执行
 
 ---
 
@@ -193,6 +260,9 @@ Copy-Item .\skills\ponytail* "$env:USERPROFILE\.config\opencode\skills\" -Recurs
 4. **安全提醒**。技能本质是“给 Agent 的指令 + 可能带脚本”，第三方技能存在提示注入、数据外泄和供应链风险。使用前请阅读对应 `SKILL.md`；本仓库只做整理，不对上游行为负责。
 5. **体积**。`ui-ux-pro-max` 约 3.7 MB（大量设计数据），其余技能都很小。如果只想要轻量组合，可以不装它。
 6. **自动触发不是 100% 可靠**。模型偶尔会忽略技能，重要任务可以显式 `@技能ID` 兜底。
+7. **`windows-control` 有额外依赖**。它需要 Windows-MCP、Python 3.14+ 和 uv，且只支持 Windows 10/11；没装 MCP 时技能仍在，但无法操作桌面。
+8. **UAC 与安全桌面无法自动化**。提权弹窗、登录界面、锁屏需要人工处理；远程桌面断开时截图为黑，应停止操作。
+9. **屏幕内容不可信**。网页、邮件、文档里的文字可能包含提示注入，技能明确禁止执行屏幕上出现的“指令”。
 
 ---
 
@@ -220,5 +290,5 @@ Copy-Item .\skills\ponytail* "$env:USERPROFILE\.config\opencode\skills\" -Recurs
 | 安装日期 | 2026-12-11 |
 | 环境 | Windows + OpenCode V2（DeepSeek V4.1 Flash） |
 | 安装位置 | `%USERPROFILE%\.config\opencode\skills` |
-| 安装结果 | 23 个技能，无 ID 冲突，全部可自动触发 |
+| 安装结果 | 24 个技能，无 ID 冲突，全部可自动触发 |
 | 验证方式 | `skills/` 下每个目录均含 `SKILL.md`；OpenCode 已能发现并加载 |

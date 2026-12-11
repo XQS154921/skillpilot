@@ -8,6 +8,7 @@
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `14f133a35df6c6e629faaec19135c0aa79d05665` | 2026-12-11 | MIT | `skills/` 下 6 个技能（不含插件清单与其它目录） |
 | [anthropics/skills](https://github.com/anthropics/skills) | `c82f95bc9d46711013adb11f692bcd915f559ce0` | 2026-12-04 | Apache-2.0（各技能目录内 `LICENSE.txt`） | 仅 `docx`、`pdf`、`pptx`、`xlsx`、`skill-creator` 5 个 |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `main` 分支快照，HEAD `95b29e8302d486bb41278b3e0d3602637d7e059a` | 2026-12-10 | MIT | 仅 `.claude/skills/ui-ux-pro-max` 主技能（未收录 `banner-design`、`brand`、`design`、`design-system`、`slides`、`ui-styling`） |
+| [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) | PyPI 包 `windows-mcp` 4.2.8（运行时依赖） | 2026-12-02 | MIT | 未复制其代码；`skills/windows-control` 通过 MCP 调用，配置示例见 `mcp/windows-mcp.example.jsonc` |
 
 ## 改动说明
 
@@ -17,6 +18,7 @@
    - MIT 许可证原文放在 `LICENSES/`；
    - Anthropic 各技能目录内的 `LICENSE.txt` 原样保留。
 4. **未做修改**：没有修改技能正文、脚本或数据文件。
+5. **自建内容**：`skills/windows-control` 与 `mcp/windows-mcp.example.jsonc` 为本仓库原创（MIT），不属于上述任何上游仓库；它只包含操作纪律、故障排查和诊断脚本，实际桌面能力由运行时安装的 Windows-MCP 提供。
 
 ## 许可证原文
 

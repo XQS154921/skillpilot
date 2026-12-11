@@ -1,0 +1,22 @@
+{
+  // OpenCode global config: ~/.config/opencode/opencode.jsonc
+  // Requires: Windows 10/11, Python 3.14+, uv (uvx).
+  // Replace <you> with your Windows user name, or run `where uvx` and paste the real path.
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "windows": {
+        "type": "local",
+        "command": [
+          "C:/Users/<you>/AppData/Roaming/Python/Python314/Scripts/uvx.exe",
+          "windows-mcp",
+          "serve"
+        ],
+        "timeout": {
+          "startup": 60000,
+          "execution": 120000
+        }
+      }
+    }
+  }
+}
