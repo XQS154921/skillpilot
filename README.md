@@ -2,13 +2,14 @@
 
 我日常使用的 **Agent Skills 组合包**：24 个技能（23 个上游精选 + 1 个自建），全部可被 Agent 按 `description` **自动发现和触发**，无需记忆或手动点名。支持 OpenCode、Claude Code、Codex、Cursor 等任何兼容 `SKILL.md` 的 Agent；其中 `windows-control` 仅适用于 Windows。
 
-这个仓库不是“Star 排行榜合集”，而是按 **工程基本功 + 代码节制 + 文档处理 + 前端设计** 四个维度挑选、并确认可以共存的一套组合。所有技能均来自公开上游仓库，保留了原始许可与出处（见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
+这个仓库不是“Star 排行榜合集”，而是按 **工程基本功 + 代码节制 + 文档处理 + 前端设计 + 桌面控制** 五个维度挑选、并确认可以共存的一套组合。除自建的 `windows-control` 外，其余技能均来自公开上游仓库，保留了原始许可与出处（见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
 
 - 整理日期：2026-12-11
 - 技能数量：24 个（扁平放在 `skills/` 下，一个目录一个技能）
 - 目标 Agent：OpenCode（主力）、Claude Code、Codex 等
 - 仓库体积：约 7.5 MB（主要是 `ui-ux-pro-max` 的设计数据）
 - 收录原则：**只保留可自动触发的技能**。上游中需要手动调用（`disable-model-invocation: true`）的技能已全部剔除，避免装了却想不起来用。
+- 许可：原创部分 MIT；第三方技能保留各自上游许可（见 [LICENSE](./LICENSE) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
 
 ---
 
@@ -38,18 +39,21 @@
 ```text
 Me-Skills/
 ├── README.md                     # 本文件
-├── THIRD_PARTY_NOTICES.md        # 上游仓库、版本、许可与改动说明
+├── LICENSE                       # 本仓库原创部分的 MIT 许可（不覆盖 skills/ 第三方技能）
+├── THIRD_PARTY_NOTICES.md        # 上游仓库、版本、许可、改动与非官方声明
 ├── install.ps1                   # Windows 安装脚本
 ├── install.sh                    # macOS / Linux 安装脚本
 ├── LICENSES/                     # 各组技能的许可证原文
 │   ├── mattpocock-skills-MIT.txt
 │   ├── ponytail-MIT.txt
 │   ├── ui-ux-pro-max-MIT.txt
-│   └── anthropic-skills-Apache-2.0.txt
+│   ├── anthropic-skills-Apache-2.0.txt
+│   └── anthropic-THIRD_PARTY_NOTICES.md
 ├── mcp/
 │   └── windows-mcp.example.jsonc # Windows-MCP 的 OpenCode 配置示例
 └── skills/                       # 24 个技能，一个目录一个
     ├── tdd/SKILL.md
+    ├── tdd/LICENSE               # 每个技能目录都自带许可
     ├── ponytail/SKILL.md
     ├── docx/SKILL.md
     ├── ui-ux-pro-max/SKILL.md
@@ -272,14 +276,38 @@ opencode mcp list
 
 ---
 
-## 八、许可与致谢
+## 八、许可、版权与非官方声明
 
-- `mattpocock/skills`：MIT，© 2026 Matt Pocock
-- `DietrichGebert/ponytail`：MIT，© 2026 DietrichGebert
-- `ui-ux-pro-max-skill`：MIT，© 2024 Next Level Builder
-- `anthropics/skills`：Apache-2.0（各技能目录内保留 `LICENSE.txt`）
+### 本仓库原创部分
 
-许可证原文见 `LICENSES/`，各技能目录内的原始许可文件未做修改。感谢以上作者的开源工作。
+根目录 [LICENSE](./LICENSE) 采用 **MIT**，© 2026 XQS154921，仅覆盖：`README.md`、`install.ps1`、`install.sh`、`mcp/`、`skills/windows-control/`。
+
+### 第三方技能
+
+`skills/` 下的第三方技能**不适用**根目录 MIT 许可，各自保留上游许可：
+
+| 来源 | 许可证 | 版权 | 目录内许可文件 |
+| --- | --- | --- | --- |
+| `mattpocock/skills` | MIT | © 2026 Matt Pocock | 各技能目录 `LICENSE` |
+| `DietrichGebert/ponytail` | MIT | © 2026 DietrichGebert | 各技能目录 `LICENSE` |
+| `ui-ux-pro-max-skill` | MIT | © 2024 Next Level Builder | 技能目录 `LICENSE` |
+| `anthropics/skills` | Apache-2.0 | Anthropic | 各技能目录 `LICENSE.txt` |
+
+许可证全文在 `LICENSES/`；第三方归属、改动说明和 Apache-2.0 要求的 NOTICE 见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 与 `LICENSES/anthropic-THIRD_PARTY_NOTICES.md`。
+
+### 非官方声明
+
+本仓库是个人技能整理，与 Anthropic、Matt Pocock、DietrichGebert、Next Level Builder 等作者**无隶属、赞助或背书关系**。“Claude”“Anthropic”等名称仅用于说明来源。
+
+### 改动说明
+
+仅做目录扁平化、子集筛选和删除，**未修改任何上游技能正文**。每个技能目录都自带许可文件，单独复制某个技能也不会丢失版权声明。详细改动见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+
+### 版权投诉
+
+如你是版权方并认为本仓库的收录方式不妥，请在本仓库开 issue，核实后会尽快删除相关文件。
+
+感谢以上作者的开源工作。
 
 ---
 
