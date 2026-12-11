@@ -4,7 +4,7 @@
 
 | 上游仓库 | 版本（commit / 分支） | 提交日期 | 许可证 | 本仓库收录 |
 | --- | --- | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | `de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e` | 2026-12-10 | MIT | `skills/engineering/` 20 个 + `skills/productivity/` 7 个（不含 `misc`、`in-progress`、`deprecated`） |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e` | 2026-12-10 | MIT | `engineering/` 9 个 + `productivity/` 2 个。仅保留可自动触发的技能；已剔除 16 个需要手动调用（`disable-model-invocation: true`）的技能，以及上游的 `misc`、`in-progress`、`deprecated` 目录 |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `14f133a35df6c6e629faaec19135c0aa79d05665` | 2026-12-11 | MIT | `skills/` 下 6 个技能（不含插件清单与其它目录） |
 | [anthropics/skills](https://github.com/anthropics/skills) | `c82f95bc9d46711013adb11f692bcd915f559ce0` | 2026-12-04 | Apache-2.0（各技能目录内 `LICENSE.txt`） | 仅 `docx`、`pdf`、`pptx`、`xlsx`、`skill-creator` 5 个 |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `main` 分支快照，HEAD `95b29e8302d486bb41278b3e0d3602637d7e059a` | 2026-12-10 | MIT | 仅 `.claude/skills/ui-ux-pro-max` 主技能（未收录 `banner-design`、`brand`、`design`、`design-system`、`slides`、`ui-styling`） |
@@ -12,7 +12,7 @@
 ## 改动说明
 
 1. **目录扁平化**：上游的多级目录统一改为 `skills/<skill-id>/`，技能 ID 取目录名，未修改任何 `SKILL.md` 内容。
-2. **按需裁剪**：只保留上表列出的技能，未收录上游的插件配置、示例项目、基准测试、图库和 CI 配置。
+2. **按需裁剪**：只保留上表列出的技能；同时刻意剔除了所有需要手动触发（`disable-model-invocation: true`）的技能，使整套技能都能被 Agent 自动发现。未收录上游的插件配置、示例项目、基准测试、图库和 CI 配置。
 3. **许可保留**：
    - MIT 许可证原文放在 `LICENSES/`；
    - Anthropic 各技能目录内的 `LICENSE.txt` 原样保留。

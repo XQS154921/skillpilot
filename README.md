@@ -1,13 +1,14 @@
 # Me-Skills
 
-我日常使用的 **Agent Skills 组合包**：39 个技能，可直接被 OpenCode、Claude Code、Codex、Cursor 等支持 `SKILL.md` 的 Agent 加载。
+我日常使用的 **Agent Skills 组合包**：23 个技能，全部可被 Agent 按 `description` **自动发现和触发**，无需记忆或手动点名。支持 OpenCode、Claude Code、Codex、Cursor 等任何兼容 `SKILL.md` 的 Agent。
 
-这个仓库不是简单的“Star 排行榜合集”，而是按 **工程流程 + 代码节制 + 文档处理 + 前端设计** 四个维度挑选、并确认可以共存的一套组合。所有技能均来自公开上游仓库，保留了原始许可与出处（见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
+这个仓库不是“Star 排行榜合集”，而是按 **工程基本功 + 代码节制 + 文档处理 + 前端设计** 四个维度挑选、并确认可以共存的一套组合。所有技能均来自公开上游仓库，保留了原始许可与出处（见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
 
 - 整理日期：2026-12-11
-- 技能数量：39 个（扁平放在 `skills/` 下，一个目录一个技能）
+- 技能数量：23 个（扁平放在 `skills/` 下，一个目录一个技能）
 - 目标 Agent：OpenCode（主力）、Claude Code、Codex 等
-- 仓库体积：约 7.6 MB（主要是 `ui-ux-pro-max` 的设计数据）
+- 仓库体积：约 7.5 MB（主要是 `ui-ux-pro-max` 的设计数据）
+- 收录原则：**只保留可自动触发的技能**。上游中需要手动调用（`disable-model-invocation: true`）的技能已全部剔除，避免装了却想不起来用。
 
 ---
 
@@ -15,17 +16,18 @@
 
 | 层 | 来源 | 解决的问题 |
 | --- | --- | --- |
-| 工程流程 | [mattpocock/skills](https://github.com/mattpocock/skills) | 把“需求 → spec → 工单 → 实现 → TDD → 评审 → PR”拆成小而可组合的技能，不绑架你的流程 |
+| 工程基本功 | [mattpocock/skills](https://github.com/mattpocock/skills) | 评审、诊断、TDD、领域建模、研究、写 PR 等日常动作，全部小而可组合 |
 | 代码节制 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 阻止 Agent 过度设计、堆样板代码，只写任务真正需要的东西 |
 | 文档处理 | [anthropics/skills](https://github.com/anthropics/skills) | 真正读写 Word / PDF / PPT / Excel，而不是“假装生成” |
-| 前端设计 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 提供设计系统、配色、字体、UX 规则和 23 种技术栈建议，减少“AI 味”界面 |
+| 前端设计 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 设计系统、配色、字体、UX 规则和 23 种技术栈建议，减少“AI 味”界面 |
 
 设计原则：
 
-1. **只有一个“主流程”**。流程型技能集（如 `obra/superpowers`、`affaan-m/ECC`）不混装，避免互相争抢控制权。
-2. **垂直技能只选一个**。前端设计选了 `ui-ux-pro-max`，就没有再装 `taste-skill`、`impeccable` 等同类技能。
-3. **官方技能按需裁剪**。`anthropics/skills` 只取了 5 个实用技能，没有整仓照搬。
-4. **保持扁平结构**。所有技能都在 `skills/<skill-id>/SKILL.md`，复制到技能目录即可使用，方便排查 ID 冲突。
+1. **只留自动触发**。技能要在合适的时机自己出现，而不是依赖用户记住 16 个斜杠命令。
+2. **只有一个“主流程”**。不混装 `obra/superpowers`、`affaan-m/ECC` 等流程型技能集，避免互相争抢控制权。
+3. **垂直技能只选一个**。前端设计选了 `ui-ux-pro-max`，就没有再装 `taste-skill`、`impeccable` 等同类技能。
+4. **官方技能按需裁剪**。`anthropics/skills` 只取了 4 个文档技能 + 1 个造技能的工具，没有整仓照搬。
+5. **保持扁平结构**。所有技能都在 `skills/<skill-id>/SKILL.md`，复制到技能目录即可使用，方便排查 ID 冲突。
 
 ---
 
@@ -42,7 +44,7 @@ Me-Skills/
 │   ├── ponytail-MIT.txt
 │   ├── ui-ux-pro-max-MIT.txt
 │   └── anthropic-skills-Apache-2.0.txt
-└── skills/                       # 39 个技能，一个目录一个
+└── skills/                       # 23 个技能，一个目录一个
     ├── tdd/SKILL.md
     ├── ponytail/SKILL.md
     ├── docx/SKILL.md
@@ -54,45 +56,31 @@ Me-Skills/
 
 ---
 
-## 三、技能清单（39 个）
+## 三、技能清单（23 个）
 
-### 1. 工程流程：mattpocock/skills（27 个）
+### 1. 工程基本功：mattpocock/skills（11 个）
 
-轻量、可改、可组合，适合不想被重型方法论接管流程的开发者。大部分技能标注了 `disable-model-invocation`，需要显式调用（OpenCode 中用 `@技能ID`）。
+轻量、可改、可组合，适合不想被重型方法论接管流程的开发者。
 
 | 技能 ID | 作用 |
 | --- | --- |
-| `ask-matt` | 路由器：根据当前处境推荐该用哪个技能或流程 |
 | `code-review` | 从固定基点（commit/branch/PR）做双维度评审：是否符合规范、是否符合原始需求 |
 | `codebase-design` | “深模块”设计词汇：接口、接缝、可测试性、可导航性 |
 | `diagnosing-bugs` | 难 bug 与性能回归的诊断循环 |
 | `domain-modeling` | 建立/打磨领域模型、术语表（GLOSSARY.md）、ADR |
-| `grill-with-docs` | 不留情面地拷问方案，同时产出 ADR 和术语表 |
-| `implement` | 按 spec 或工单实现一块工作 |
-| `implement-spec` | 实现 `/to-spec` + `/to-tickets` 的产物 |
-| `improve-codebase-architecture` | 扫描可“深化”的模块，生成 HTML 报告后逐个拷问 |
-| `pr` | 撰写 PR 描述 |
+| `tdd` | 红-绿-重构的测试驱动开发 |
 | `prototype` | 做一次性原型，验证状态模型/逻辑/UI 是否可行 |
 | `research` | 基于高可信一手资料调研，并把结论落成仓库里的 Markdown |
-| `retro` | 对一次编码会话做复盘 |
-| `setup-matt-pocock-skills` | 首次配置：issue tracker、triage 标签、领域文档结构 |
-| `tdd` | 红-绿-重构的测试驱动开发 |
-| `to-spec` | 把当前对话整理成 spec，并发布到 issue tracker |
-| `to-tickets` | 拆成“ tracer bullet ”工单，并声明彼此的阻塞关系 |
-| `triage` | 用状态机分诊 issue 和外部 PR，产出可直接执行的 brief |
-| `wayfinder` | 把超过单个会话容量的大工程拆成“决策工单地图”，逐个解决 |
+| `pr` | 撰写 PR 描述 |
 | `wizard` | 生成交互式 bash 向导，引导人完成只有人能做的步骤（配密钥、开后台等） |
-| `grill-me` | 交互式拷问你的方案 |
 | `grilling` | 拷问一个计划、决策或想法，压力测试你的思路 |
-| `handoff` | 把当前对话压缩成交接文档，供下一个 Agent 接手 |
-| `teach` | 在当前工作区里教你一个新技能或概念 |
-| `to-questionnaire` | 把你自己答不了的决定，变成给别人填的问卷 |
-| `wait-what` | 打断并让 Agent 重新解释上一条没听懂的话 |
 | `writing-for-agents` | 写“给 Agent 看”的文档：技能、AGENTS.md、CLAUDE.md |
+
+> 已剔除的 16 个上游技能包括 `to-spec`、`to-tickets`、`implement`、`triage`、`retro`、`handoff`、`ask-matt` 等，原因是它们需要手动触发，且部分依赖 issue tracker 配置。
 
 ### 2. 代码节制：ponytail（6 个）
 
-核心目标是 **“能少写就少写”**：最小改动、拒绝过度设计，同时明确不砍校验、错误处理、安全和无障碍。
+核心目标是 **“能少写就少写”**：最小改动、拒绝过度设计，同时明确不砍校验、错误处理、安全和无障碍。这一组都能自动触发。
 
 | 技能 ID | 作用 |
 | --- | --- |
@@ -136,7 +124,7 @@ Windows（PowerShell）：
 ```powershell
 git clone https://github.com/XQS154921/Me-Skills.git skills-repo
 cd skills-repo
-pwsh -File .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 macOS / Linux：
@@ -155,7 +143,7 @@ cd skills-repo
 Claude Code 用户可指定目录：
 
 ```powershell
-.\install.ps1 -Target "$env:USERPROFILE\.claude\skills"
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Target "$env:USERPROFILE\.claude\skills"
 ```
 
 ```bash
@@ -186,25 +174,25 @@ Copy-Item .\skills\ponytail* "$env:USERPROFILE\.config\opencode\skills\" -Recurs
 
 ## 五、使用
 
-- **OpenCode**：技能会按 `description` 自动出现在可用列表；也可以输入 `@tdd`、`@ponytail`、`@docx` 显式加载。
-- **Claude Code / Codex**：模型根据 `description` 自动触发；带 `disable-model-invocation` 的技能需要按各自文档显式调用。
-- **常见搭配**：
-  - 写新功能：`@to-spec` → `@to-tickets` → `@tdd` → `@code-review` → `@pr`
-  - 修 bug：`@diagnosing-bugs`，需要节制时叠加 `@ponytail`
-  - 做页面：`@ui-ux-pro-max` + `@ponytail`（先定设计系统，再压代码量）
-  - 处理文档：`@docx` / `@pdf` / `@pptx` / `@xlsx`
-  - 代码太臃肿：`@ponytail-audit` 或 `@ponytail-review`
+- **自动触发**：所有技能都带清晰的 `description`，Agent 会在相关任务出现时自行加载，不需要手动点名。
+- **想指定时**：OpenCode 里可以用 `@技能ID` 强制加载，例如 `@ponytail`、`@docx`。
+- **常见场景**：
+  - 写新功能：`@codebase-design` 定接口 → `@tdd` 实现 → `@code-review` 自审 → `@pr` 写 PR
+  - 修 bug：直接描述现象，`@diagnosing-bugs` 会被自动触发；怕改大就叠加 `@ponytail`
+  - 做页面：直接说需求，`@ui-ux-pro-max` 会先给设计方向，`@ponytail` 控制代码量
+  - 处理文档：提到 `.docx` / `.pdf` / `.pptx` / `.xlsx` 即自动触发对应技能
+  - 代码太臃肿：说“审计一下这个仓库”会触发 `@ponytail-audit`
 
 ---
 
 ## 六、已知限制与注意事项
 
-1. **不要叠加同类流程技能**。不要再同时安装 `obra/superpowers`、`affaan-m/ECC`、`gsd` 等“接管流程”的技能集，否则会互相冲突。
-2. **前端只选一个**。`ui-ux-pro-max` 与 `taste-skill`、`impeccable` 属于同类，混装会重复干预设计决策。
-3. **部分技能需要显式调用**。mattpocock 的多数技能设置了 `disable-model-invocation: true`，不会自动触发；在 OpenCode 里用 `@技能ID` 调用。
-4. **`setup-matt-pocock-skills` 首次使用前要跑一次**，用于配置 issue tracker、triage 标签和领域文档结构；不跑也能用单个技能，但 `to-spec`/`to-tickets`/`triage` 会缺少落点。
-5. **安全提醒**。技能本质是“给 Agent 的指令 + 可能带脚本”，第三方技能存在提示注入、数据外泄和供应链风险。使用前请阅读对应 `SKILL.md`；本仓库只做整理，不对上游行为负责。
-6. **体积**。`ui-ux-pro-max` 约 3.7 MB（大量设计数据），其余技能都很小。如果只想要轻量组合，可以不装它。
+1. **本仓库不包含需求/工单管理流程**。`to-spec`、`to-tickets`、`triage` 等手动技能已移除；如果需要 issue tracker 驱动的流程，请直接从上游 `mattpocock/skills` 取用。
+2. **不要叠加同类流程技能**。不要再同时安装 `obra/superpowers`、`affaan-m/ECC` 等“接管流程”的技能集，否则会互相冲突。
+3. **前端只选一个**。`ui-ux-pro-max` 与 `taste-skill`、`impeccable` 属于同类，混装会重复干预设计决策。
+4. **安全提醒**。技能本质是“给 Agent 的指令 + 可能带脚本”，第三方技能存在提示注入、数据外泄和供应链风险。使用前请阅读对应 `SKILL.md`；本仓库只做整理，不对上游行为负责。
+5. **体积**。`ui-ux-pro-max` 约 3.7 MB（大量设计数据），其余技能都很小。如果只想要轻量组合，可以不装它。
+6. **自动触发不是 100% 可靠**。模型偶尔会忽略技能，重要任务可以显式 `@技能ID` 兜底。
 
 ---
 
@@ -232,5 +220,5 @@ Copy-Item .\skills\ponytail* "$env:USERPROFILE\.config\opencode\skills\" -Recurs
 | 安装日期 | 2026-12-11 |
 | 环境 | Windows + OpenCode V2（DeepSeek V4.1 Flash） |
 | 安装位置 | `%USERPROFILE%\.config\opencode\skills` |
-| 安装结果 | 39 个技能，无 ID 冲突 |
+| 安装结果 | 23 个技能，无 ID 冲突，全部可自动触发 |
 | 验证方式 | `skills/` 下每个目录均含 `SKILL.md`；OpenCode 已能发现并加载 |
