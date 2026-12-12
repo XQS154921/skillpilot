@@ -1,13 +1,13 @@
 # SkillPilot
 
-我日常使用的 **Agent Skills 组合包**：24 个技能（23 个上游精选 + 1 个自建），全部可被 Agent 按 `description` **自动发现和触发**，无需记忆或手动点名。支持 OpenCode、Claude Code、Codex、Cursor 等任何兼容 `SKILL.md` 的 Agent；其中 `windows-control` 仅适用于 Windows。
+我日常使用的 **Agent Skills 组合包**：25 个技能（24 个上游精选 + 1 个自建），全部可被 Agent 按 `description` **自动发现和触发**，无需记忆或手动点名。支持 OpenCode、Claude Code、Codex、Cursor 等任何兼容 `SKILL.md` 的 Agent；其中 `windows-control` 仅适用于 Windows。
 
-这个仓库不是“Star 排行榜合集”，而是按 **工程基本功 + 代码节制 + 文档处理 + 前端设计 + 桌面控制** 五个维度挑选、并确认可以共存的一套组合。除自建的 `windows-control` 外，其余技能均来自公开上游仓库，保留了原始许可与出处（见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
+这个仓库不是“Star 排行榜合集”，而是按 **工程基本功 + 代码节制 + 文档处理 + 前端设计 + 桌面控制 + 视频制作** 六个维度挑选、并确认可以共存的一套组合。除自建的 `windows-control` 外，其余技能均来自公开上游仓库，保留了原始许可与出处（见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
 
-- 整理日期：2026-12-11
-- 技能数量：24 个（扁平放在 `skills/` 下，一个目录一个技能）
+- 整理日期：2026-12-12
+- 技能数量：25 个（扁平放在 `skills/` 下，一个目录一个技能）
 - 目标 Agent：OpenCode（主力）、Claude Code、Codex 等
-- 仓库体积：约 7.5 MB（主要是 `ui-ux-pro-max` 的设计数据）
+- 仓库体积：约 9 MB（主要是 `ui-ux-pro-max` 的设计数据）
 - 收录原则：**只保留可自动触发的技能**。上游中需要手动调用（`disable-model-invocation: true`）的技能已全部剔除，避免装了却想不起来用。
 - 许可：原创部分 MIT；第三方技能保留各自上游许可（见 [LICENSE](./LICENSE) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)）。
 
@@ -21,6 +21,7 @@
 | 代码节制 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | 阻止 Agent 过度设计、堆样板代码，只写任务真正需要的东西 |
 | 文档处理 | [anthropics/skills](https://github.com/anthropics/skills) | 真正读写 Word / PDF / PPT / Excel，而不是“假装生成” |
 | 前端设计 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 设计系统、配色、字体、UX 规则和 23 种技术栈建议，减少“AI 味”界面 |
+| 视频制作 | [HyperFrames](https://github.com/heygen-com/hyperframes) | 编写 HTML 动画、预览并渲染视频 |
 | 桌面控制 | 本仓库自建（依赖 [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP)） | 把 Windows GUI 操作从“截屏猜坐标”改成 PowerShell → 浏览器 DOM → UI Automation 的分层链路 |
 
 设计原则：
@@ -51,7 +52,7 @@ skillpilot/
 │   └── anthropic-THIRD_PARTY_NOTICES.md
 ├── mcp/
 │   └── windows-mcp.example.jsonc # Windows-MCP 的 OpenCode 配置示例
-└── skills/                       # 24 个技能，一个目录一个
+└── skills/                       # 25 个技能，一个目录一个
     ├── tdd/SKILL.md
     ├── tdd/LICENSE               # 每个技能目录都自带许可
     ├── ponytail/SKILL.md
@@ -65,7 +66,7 @@ skillpilot/
 
 ---
 
-## 三、技能清单（24 个）
+## 三、技能清单（25 个）
 
 ### 1. 工程基本功：mattpocock/skills（11 个）
 
@@ -132,9 +133,17 @@ skillpilot/
 
 技能自带 `scripts/win-context.ps1`：当 MCP 不可用或控件树为空时，打印前台窗口信息和浅层 UI Automation 树，用于定位问题。
 
-> 与其它 23 个技能不同，这个技能仅适用于 Windows 10/11。
+> 与其它 24 个技能不同，这个技能仅适用于 Windows 10/11。
 
 ---
+
+### 6. 视频制作：HyperFrames（1 个）
+
+[hyperframes](./skills/hyperframes/SKILL.md) 支持自然语言请求，例如「把这组数据做成 30 秒的动画视频」。仅收录主技能，CLI 由启动脚本按需调用。上游技能默认会提示并发送使用记录，可拒绝。
+
+可选的 Codex 全局规则（放入 ~/.codex/AGENTS.md）：
+
+> 用户希望制作或编辑视频、制作宣传片、生成 MG 动画、把 PPT 或数据做成视频时，默认使用 hyperframes 技能，无需点名。尊重用户指定的其他工具。交付成片前预览检查，默认导出 MP4 并保留工程。仅在用户明确同意后发送 HyperFrames 使用记录（events）。
 
 ## 四、安装
 
@@ -290,6 +299,7 @@ opencode mcp list
 | --- | --- | --- | --- |
 | `mattpocock/skills` | MIT | © 2026 Matt Pocock | 各技能目录 `LICENSE` |
 | `DietrichGebert/ponytail` | MIT | © 2026 DietrichGebert | 各技能目录 `LICENSE` |
+| HyperFrames | Apache-2.0 | HyperFrames contributors | skills/hyperframes/LICENSE |
 | `ui-ux-pro-max-skill` | MIT | © 2024 Next Level Builder | 技能目录 `LICENSE` |
 | `anthropics/skills` | Apache-2.0 | Anthropic | 各技能目录 `LICENSE.txt` |
 

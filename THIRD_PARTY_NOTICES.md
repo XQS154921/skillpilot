@@ -12,6 +12,7 @@
 
 | 上游仓库 | 版本（commit / 分支） | 提交日期 | 许可证 | 本仓库收录 |
 | --- | --- | --- | --- | --- |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/b2b2d15ad3724c6d1def0ac0f5070cfb15d1277f/skills/hyperframes) | b2b2d15ad3724c6d1def0ac0f5070cfb15d1277f | 2026-12-12 | Apache-2.0 | hyperframes |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e` | 2026-12-10 | MIT | `engineering/` 9 个 + `productivity/` 2 个。仅保留可自动触发的技能；已剔除 16 个需要手动调用（`disable-model-invocation: true`）的技能，以及上游的 `misc`、`in-progress`、`deprecated` 目录 |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `14f133a35df6c6e629faaec19135c0aa79d05665` | 2026-12-11 | MIT | `skills/` 下 6 个技能（不含插件清单与其它目录） |
 | [anthropics/skills](https://github.com/anthropics/skills) | `c82f95bc9d46711013adb11f692bcd915f559ce0` | 2026-12-04 | Apache-2.0（各技能目录内 `LICENSE.txt`） | 仅 `docx`、`pdf`、`pptx`、`xlsx`、`skill-creator` 5 个 |
