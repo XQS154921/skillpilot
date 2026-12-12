@@ -51,7 +51,8 @@ skillpilot/
 │   ├── anthropic-skills-Apache-2.0.txt
 │   └── anthropic-THIRD_PARTY_NOTICES.md
 ├── mcp/
-│   └── windows-mcp.example.jsonc # Windows-MCP 的 OpenCode 配置示例
+│   ├── windows-mcp.example.jsonc # Windows-MCP 的 OpenCode 配置示例
+│   └── argus-codex.example.toml  # Argus 的 Codex 配置示例
 └── skills/                       # 25 个技能，一个目录一个
     ├── tdd/SKILL.md
     ├── tdd/LICENSE               # 每个技能目录都自带许可
@@ -248,6 +249,20 @@ opencode mcp list
 - 首次启动会下载依赖，可能超时一次，重连即可。
 - 不建议用管理员权限运行 OpenCode；UAC 安全桌面无法自动化。
 - 桌面控制等于把键鼠交给模型，建议先在测试窗口/测试账号上验证。
+
+---
+
+### E. 注册 Argus MCP（仅 Windows + Codex）
+
+Argus 提供 Windows 进程/系统信息 MCP 服务。示例配置位于 `mcp/argus-codex.example.toml`，将其中内容合并到 Codex 的用户级配置 `%USERPROFILE%\.codex\config.toml`（不要覆盖已有配置）：
+
+```toml
+[mcp_servers.argus]
+command = 'C:\Program Files\Argus\argus.exe'
+args = ['--mcp']
+```
+
+如果 Argus 安装在其他位置，先确认 `argus.exe` 的实际路径并相应修改 `command`。保存后完全退出并重新启动 Codex（只关闭窗口可能仍留在托盘运行），再运行 `codex mcp list` 确认 `argus` 已被识别。此示例只注册 MCP，不负责安装 Argus；仅在安装了 Argus 的 Windows 设备上使用。
 
 ---
 

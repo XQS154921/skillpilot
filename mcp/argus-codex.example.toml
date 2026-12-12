@@ -1,0 +1,3 @@
+[mcp_servers.argus]
+command = 'C:\Program Files\Argus\argus.exe'
+args = ['--mcp']
